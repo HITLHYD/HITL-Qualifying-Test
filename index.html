@@ -1002,8 +1002,21 @@ function confirmSubmit(){
   doSubmit();
 }
 async function doSubmit(){
+
   if(submitted||disqualified)return;
-  submitted=true;clearInterval(timerInt);
+
+  /* STOP PROCTORING */
+  assessmentStarted = false;
+  warningActive = false;
+
+  submitted = true;
+
+  clearInterval(timerInt);
+
+  // Exit fullscreen safely
+  if(document.fullscreenElement){
+    document.exitFullscreen();
+  }
   document.getElementById('send-overlay').classList.add('show');
   let apt=0,mcq=0,code=0;
   allQs.forEach((q,i)=>{
